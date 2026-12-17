@@ -1,7 +1,14 @@
 # ELConnect — Front-end
 
+| | Ссылка |
+|---|---|
+| 🌐 Сайт | https://smartbishkek.vercel.app |
+| ⚙️ API (бэкенд) | https://smartbishkek-backend.onrender.com/api/health |
+| 📦 Репозиторий бэкенда | https://github.com/akimkaludaev0000-cpu/el_connect- |
+| 🎨 Репозиторий фронтенда | https://github.com/akimkaludaev0000-cpu/Front-end |
+
 Сайт для жителей и городских служб Бишкека: жалоба на проблему по фото, отслеживание её исправления и контроль работы служб.
-Бэкенд (Spring Boot + Neon + Gemini) — отдельный репозиторий `Back-end`.
+Бэкенд (Spring Boot + Neon + Gemini) — отдельный репозиторий [el_connect-](https://github.com/akimkaludaev0000-cpu/el_connect-).
 
 ## Страницы
 
