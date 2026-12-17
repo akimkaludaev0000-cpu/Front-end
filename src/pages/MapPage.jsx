@@ -1,3 +1,4 @@
+import { Inbox, Clock, Wrench, CheckCircle2, ShieldAlert, Camera } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import IncidentMap from '../components/IncidentMap'
@@ -19,15 +20,15 @@ export default function MapPage() {
           <h1>Городские проблемы Бишкека</h1>
           <p className="muted">Жители сообщают о проблеме по фото, ИИ определяет службу, а исправление проверяется по фото «после».</p>
         </div>
-        <Link to="/report" className="btn">Сообщить о проблеме</Link>
+        <Link to="/report" className="btn"><Camera size={16} />Сообщить о проблеме</Link>
       </div>
 
       <div className="stats">
-        <Stat label="Всего жалоб" value={items.length} />
-        <Stat label="Принято" value={count('OPEN')} />
-        <Stat label="В работе" value={count('IN_PROGRESS')} />
-        <Stat label="Исправлено" value={count('RESOLVED')} />
-        <Stat label="Отклонено фейков" value={items.reduce((s, i) => s + (i.rejectedAttempts || 0), 0)} />
+        <Stat icon={Inbox} label="Всего жалоб" value={items.length} />
+        <Stat icon={Clock} label="Принято" value={count('OPEN')} />
+        <Stat icon={Wrench} label="В работе" value={count('IN_PROGRESS')} />
+        <Stat icon={CheckCircle2} label="Исправлено" value={count('RESOLVED')} />
+        <Stat icon={ShieldAlert} label="Отклонено фейков" value={items.reduce((s, i) => s + (i.rejectedAttempts || 0), 0)} />
       </div>
 
       <div className="filters">
@@ -56,9 +57,10 @@ export default function MapPage() {
   )
 }
 
-function Stat({ label, value }) {
+function Stat({ icon: Icon, label, value }) {
   return (
     <div className="stat">
+      <span className="stat-icon"><Icon size={18} /></span>
       <div className="stat-value">{value}</div>
       <div className="muted small">{label}</div>
     </div>

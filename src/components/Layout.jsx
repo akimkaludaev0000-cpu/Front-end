@@ -1,12 +1,13 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { Map, Camera, ListChecks, CheckCircle2, User, Building2, Landmark } from 'lucide-react'
 
 const LINKS = [
-  ['/', 'Карта', true],
-  ['/report', 'Сообщить'],
-  ['/complaints', 'Все жалобы'],
-  ['/fixed', 'Исправлено'],
-  ['/my', 'Мои жалобы'],
-  ['/services', 'Работа служб'],
+  ['/', 'Карта', Map, true],
+  ['/report', 'Сообщить', Camera],
+  ['/complaints', 'Все жалобы', ListChecks],
+  ['/fixed', 'Исправлено', CheckCircle2],
+  ['/my', 'Мои жалобы', User],
+  ['/services', 'Работа служб', Building2],
 ]
 
 export default function Layout() {
@@ -14,10 +15,14 @@ export default function Layout() {
     <>
       <header className="header">
         <div className="header-inner">
-          <NavLink to="/" className="logo">ELConnect</NavLink>
+          <NavLink to="/" className="logo">
+            <span className="logo-mark"><Landmark size={16} /></span>
+            ELConnect
+          </NavLink>
           <nav className="nav">
-            {LINKS.map(([to, label, end]) => (
+            {LINKS.map(([to, label, Icon, end]) => (
               <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
+                <Icon size={15} />
                 {label}
               </NavLink>
             ))}
