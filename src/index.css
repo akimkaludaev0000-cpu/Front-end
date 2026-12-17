@@ -179,11 +179,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-line
 .pin { position: relative; width: var(--size); height: calc(var(--size) + 10px); filter: drop-shadow(0 3px 6px rgba(17,24,39,.28));
   transition: transform .15s ease; transform-origin: bottom center; }
 .pin:hover { transform: scale(1.12); }
-.pin-photo { width: var(--size); height: var(--size); border-radius: 50%; border: 3px solid var(--pin); background: #fff;
-  overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-.pin-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pin-emoji { font-size: calc(var(--size) * .45); line-height: 1; }
+.pin-icon { width: var(--size); height: var(--size); border-radius: 50%; border: 3px solid #fff; background: var(--pin);
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.pin-icon svg { display: block; }
 .pin::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
   border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 12px solid var(--pin); }
-.pin-badge { position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
-  border: 2px solid var(--pin); font-size: 11px; line-height: 16px; text-align: center; box-sizing: border-box; }

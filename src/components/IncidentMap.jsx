@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import L from 'leaflet'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { Bus, Construction, LightbulbOff, MapPin, Trash2, TriangleAlert } from 'lucide-react'
 import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer, useMapEvents } from 'react-leaflet'
 import { Link } from 'react-router-dom'
 import 'leaflet/dist/leaflet.css'
@@ -15,27 +17,24 @@ function useBoundary() {
   return geo
 }
 
+// Значок категории внутри метки (иконки lucide, отрисованы в SVG-строку для Leaflet)
 const CATEGORY_ICONS = {
-  pothole: '🕳️', trash: '🗑️', open_manhole: '⚠️', broken_light: '💡', damaged_stop: '🚏', other: '📍',
+  pothole: Construction, trash: Trash2, open_manhole: TriangleAlert,
+  broken_light: LightbulbOff, damaged_stop: Bus, other: MapPin,
 }
 
-const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-
-// Метка-булавка с мини-фото проблемы: рамка — цвет статуса, размер растёт с приоритетом
+// Метка-булавка: заливка — цвет статуса, внутри значок проблемы, размер растёт с приоритетом
 const iconCache = new Map()
 function pinIcon(i) {
   const size = 40 + Math.round((i.severityScore || 0) / 100 * 16) // 40..56 px
   const color = STATUS_COLORS[i.status] || '#7c3aed'
-  const photo = i.beforePhotoUrl ? photoUrl(i.beforePhotoUrl) : ''
-  const key = `${size}|${color}|${photo}|${i.category}`
+  const Glyph = CATEGORY_ICONS[i.category] || MapPin
+  const key = `${size}|${color}|${i.category}`
   if (iconCache.has(key)) return iconCache.get(key)
-  const inner = photo
-    ? `<img src="${escapeAttr(photo)}" alt="" loading="lazy" />`
-    : `<span class="pin-emoji">${CATEGORY_ICONS[i.category] || CATEGORY_ICONS.other}</span>`
+  const svg = renderToStaticMarkup(<Glyph size={Math.round(size * 0.5)} color="#fff" strokeWidth={2.2} />)
   const icon = L.divIcon({
     className: 'pin-wrap',
-    html: `<div class="pin" style="--pin:${color};--size:${size}px"><div class="pin-photo">${inner}</div>`
-      + `<span class="pin-badge">${CATEGORY_ICONS[i.category] || CATEGORY_ICONS.other}</span></div>`,
+    html: `<div class="pin" style="--pin:${color};--size:${size}px"><div class="pin-icon">${svg}</div></div>`,
     iconSize: [size, size + 10],
     iconAnchor: [size / 2, size + 10],
     popupAnchor: [0, -size - 6],
