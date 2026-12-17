@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer, useMapEvents } from 'react-leaflet'
+import L from 'leaflet'
+import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer, useMapEvents } from 'react-leaflet'
 import { Link } from 'react-router-dom'
 import 'leaflet/dist/leaflet.css'
 import { photoUrl } from '../api'
@@ -12,6 +13,35 @@ function useBoundary() {
     fetch('/bishkek.geojson').then((r) => r.json()).then(setGeo).catch(() => {})
   }, [])
   return geo
+}
+
+const CATEGORY_ICONS = {
+  pothole: '🕳️', trash: '🗑️', open_manhole: '⚠️', broken_light: '💡', damaged_stop: '🚏', other: '📍',
+}
+
+const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// Метка-булавка с мини-фото проблемы: рамка — цвет статуса, размер растёт с приоритетом
+const iconCache = new Map()
+function pinIcon(i) {
+  const size = 40 + Math.round((i.severityScore || 0) / 100 * 16) // 40..56 px
+  const color = STATUS_COLORS[i.status] || '#7c3aed'
+  const photo = i.beforePhotoUrl ? photoUrl(i.beforePhotoUrl) : ''
+  const key = `${size}|${color}|${photo}|${i.category}`
+  if (iconCache.has(key)) return iconCache.get(key)
+  const inner = photo
+    ? `<img src="${escapeAttr(photo)}" alt="" loading="lazy" />`
+    : `<span class="pin-emoji">${CATEGORY_ICONS[i.category] || CATEGORY_ICONS.other}</span>`
+  const icon = L.divIcon({
+    className: 'pin-wrap',
+    html: `<div class="pin" style="--pin:${color};--size:${size}px"><div class="pin-photo">${inner}</div>`
+      + `<span class="pin-badge">${CATEGORY_ICONS[i.category] || CATEGORY_ICONS.other}</span></div>`,
+    iconSize: [size, size + 10],
+    iconAnchor: [size / 2, size + 10],
+    popupAnchor: [0, -size - 6],
+  })
+  iconCache.set(key, icon)
+  return icon
 }
 
 function ClickHandler({ onPick }) {
@@ -36,9 +66,8 @@ export default function IncidentMap({ incidents = [], pick, onPick, height = 460
                  style={{ color: '#111', weight: 1.5, dashArray: '5 4', fillOpacity: 0.02 }} />
       )}
       {incidents.map((i) => (
-        <CircleMarker key={i.id} center={[i.latitude, i.longitude]}
-                      radius={5 + Math.round((i.severityScore || 0) / 14)}
-                      pathOptions={{ color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[i.status], fillOpacity: 0.9 }}>
+        <Marker key={i.id} position={[i.latitude, i.longitude]} icon={pinIcon(i)}
+                zIndexOffset={i.severityScore || 0}>
           <Popup>
             <div className="popup">
               <b>{CATEGORIES[i.category] || i.category}</b>
@@ -48,7 +77,7 @@ export default function IncidentMap({ incidents = [], pick, onPick, height = 460
               <Link to={`/incidents/${i.id}`}>Подробнее →</Link>
             </div>
           </Popup>
-        </CircleMarker>
+        </Marker>
       ))}
       {pick && (
         <CircleMarker center={pick} radius={9}

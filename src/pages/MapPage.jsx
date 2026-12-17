@@ -42,7 +42,7 @@ export default function MapPage() {
 
       {error && <ErrorBox text={error} onRetry={reload} />}
       <IncidentMap incidents={shown} />
-      <p className="muted small">Чем крупнее точка, тем выше приоритет. Нажмите на точку, чтобы открыть жалобу.</p>
+      <p className="muted small">Чем крупнее метка, тем выше приоритет; цвет рамки — статус. Нажмите на метку, чтобы открыть жалобу.</p>
 
       <div className="row between">
         <h2>Последние жалобы</h2>
