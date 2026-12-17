@@ -14,7 +14,7 @@ export default function Layout() {
     <>
       <header className="header">
         <div className="header-inner">
-          <NavLink to="/" className="logo">SmartBishkek</NavLink>
+          <NavLink to="/" className="logo">ELConnect</NavLink>
           <nav className="nav">
             {LINKS.map(([to, label, end]) => (
               <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
